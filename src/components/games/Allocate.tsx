@@ -52,7 +52,9 @@ export function Allocate({ game, onDone }: { game: G; onDone: (firstTry: boolean
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="font-display text-2xl leading-tight font-semibold sm:text-3xl">{game.prompt}</h2>
+      <h2 className="font-display text-2xl leading-tight font-semibold sm:text-3xl">
+        <Rich text={game.prompt} />
+      </h2>
 
       <div className="flex items-baseline justify-between rounded-3xl bg-surface-2 px-5 py-4">
         <span className="text-muted">Остават</span>

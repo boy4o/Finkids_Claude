@@ -53,7 +53,7 @@ export function PathScreen({ go }: { go: Go }) {
                 <button
                   type="button"
                   onClick={() => go(`tema-${t.id}`)}
-                  className="flex w-full items-center gap-4 rounded-3xl border-2 border-lime/70 bg-surface p-5 text-left transition hover:bg-surface-2"
+                  className="flex w-full items-center gap-4 rounded-3xl border border-line bg-surface p-5 text-left transition hover:bg-surface-2"
                 >
                   <FinMark size={48} className={`shrink-0 ${topicColor[t.color]}`} />
                   <span className="flex-1">
@@ -233,7 +233,7 @@ export function RulesScreen({ go }: { go: Go }) {
         <ol className="flex flex-col gap-3">
           {mine.map((r) => (
             <li key={r.key} className="rounded-3xl border-2 border-lime/50 bg-lime/5 p-5">
-              <p className="font-display text-lg leading-snug font-semibold">{r.rule}</p>
+              <p className="font-display text-lg leading-snug font-semibold">{fill(r.rule)}</p>
               <p className="mt-1 text-sm text-muted">от „{r.title}“</p>
             </li>
           ))}

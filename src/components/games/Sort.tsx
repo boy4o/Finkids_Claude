@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import type { Game } from "@/content/schema";
+import { fill } from "@/lib/tokens";
+import { Rich } from "../Rich";
 import { Button, FinSays } from "../ui";
 
 type G = Extract<Game, { type: "sort" }>;
@@ -32,7 +34,9 @@ export function Sort({ game, onDone }: { game: G; onDone: (firstTry: boolean) =>
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="font-display text-2xl leading-tight font-semibold sm:text-3xl">{game.prompt}</h2>
+      <h2 className="font-display text-2xl leading-tight font-semibold sm:text-3xl">
+        <Rich text={game.prompt} />
+      </h2>
 
       {!done && (
         <>
@@ -40,7 +44,7 @@ export function Sort({ game, onDone }: { game: G; onDone: (firstTry: boolean) =>
             {i + 1} от {game.items.length}
           </p>
           <div key={i} className="anim-pop rounded-3xl bg-surface-2 px-6 py-8 text-center font-display text-xl font-semibold">
-            {item.text}
+            {fill(item.text)}
           </div>
           {!feedback ? (
             <div className="grid grid-cols-2 gap-3">
@@ -59,7 +63,7 @@ export function Sort({ game, onDone }: { game: G; onDone: (firstTry: boolean) =>
             <>
               <FinSays tone={feedback.ok ? "text-lime" : "text-coral"}>
                 {feedback.ok ? "Да. " : `Не: мястото му е в „${game.bins[item.bin]}“. `}
-                {feedback.why}
+                <Rich text={feedback.why} />
               </FinSays>
               <Button onClick={next} className="self-start">
                 {i + 1 < game.items.length ? "Следващо" : "Готово"}
@@ -78,7 +82,7 @@ export function Sort({ game, onDone }: { game: G; onDone: (firstTry: boolean) =>
                 .filter((p) => p.bin === bin)
                 .map((p) => (
                   <li key={p.text} className={`rounded-lg px-2 py-1 text-sm ${p.ok ? "bg-lime/15 text-ink" : "bg-coral/15 text-ink"}`}>
-                    {p.text}
+                    {fill(p.text)}
                   </li>
                 ))}
             </ul>

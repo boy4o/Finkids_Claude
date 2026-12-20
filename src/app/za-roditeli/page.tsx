@@ -1,10 +1,10 @@
 // Обикновени връзки между страниците: статичният сайт работи на всеки хостинг и в превюто.
-/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from "next";
 import { FinMark } from "@/components/FinMark";
-import { path, topics } from "@/content";
+import { topics } from "@/content";
 import { eur, payslip } from "@/lib/money";
 import { withBase } from "@/lib/base";
+import { fill } from "@/lib/tokens";
 
 export const metadata: Metadata = {
   title: "За родители | FinKids",
@@ -28,6 +28,21 @@ const talks = [
     tip: "Конкретен процент е по-добър от „ще спестя“. 10% е добро начало. Помогнете с цел и срок.",
   },
   {
+    topic: "Абонаменти",
+    q: "„Колко плащаме вкъщи за абонаменти на година?“",
+    tip: "Сметнете заедно. Повечето семейства се изненадват. Нека тийнейджърът предложи кой да спре.",
+  },
+  {
+    topic: "Кредит",
+    q: "„Ако вноската е 140 € за 24 месеца, колко струва кредитът на 3 000 €?“",
+    tip: "Целта е да гледа общата сума, а не вноската. Покажете ГПР в реален договор или оферта.",
+  },
+  {
+    topic: "Измами",
+    q: "„Какво ще направиш, ако ти звъня от непознат номер и искам пари?“",
+    tip: "Договорете се за семейна дума за спешни случаи и правило: затваряме и звъним на познатия номер.",
+  },
+  {
     topic: "Реклами и инфлуенсъри",
     q: "„Кой плаща на човека, който ти препоръчва това?“",
     tip: "Не развалете удоволствието, а добавете един въпрос преди покупката.",
@@ -35,7 +50,6 @@ const talks = [
 ];
 
 export default function Parents() {
-  const lessons = topics[0].lessons;
   return (
     <>
       <header className="mx-auto flex w-full max-w-5xl items-center gap-4 px-5 py-5">
@@ -63,7 +77,7 @@ export default function Parents() {
           {[
             ["Урок от 7 карти", "Ситуация, идея, число, мини-игра, обрат, правило и задача вкъщи. 3–5 минути."],
             ["Грешката учи", "При грешен отговор тийнейджърът вижда верния, причината и опитва пак. Без наказания."],
-            ["Числа с източник", "Заплати, осигуровки и данъци са актуални за 2026 г. и с посочен източник в края на урока."],
+            ["Числа с източник", "Заплати, данъци, гаранцията на влоговете и правата по кредит са актуални за 2026 г. Всеки урок посочва източниците си."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-3xl bg-surface p-6">
               <p className="font-display text-lg font-semibold">{t}</p>
@@ -74,29 +88,24 @@ export default function Parents() {
 
         <section>
           <h2 className="font-display text-3xl font-semibold">Какво се учи</h2>
+          <p className="mt-3 max-w-2xl text-lg text-muted">Шест теми по 5 урока. Всеки урок завършва с едно правило, което тийнейджърът събира в своята колекция.</p>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl border-2 border-lime/60 p-6">
-              <p className="text-sm text-muted">Готова тема</p>
-              <p className="mt-1 font-display text-xl font-semibold">{topics[0].title}</p>
-              <ol className="mt-4 flex flex-col gap-2">
-                {lessons.map((l, i) => (
-                  <li key={l.id} className="flex gap-3">
-                    <span className="font-display font-semibold text-lime tabular-nums">{i + 1}</span>
-                    <span>
-                      {l.title} <span className="text-muted">· правило: „{l.rule}“</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="rounded-3xl border border-line p-6">
-              <p className="text-sm text-muted">Следващи теми</p>
-              <ul className="mt-3 flex flex-col gap-2">
-                {path.slice(1).map((s) => (
-                  <li key={s.title}>{s.title}</li>
-                ))}
-              </ul>
-            </div>
+            {topics.map((t, n) => (
+              <div key={t.id} className="rounded-3xl border border-line p-6">
+                <p className="text-sm text-muted">Тема {n + 1}</p>
+                <p className="mt-1 font-display text-xl font-semibold">{t.title}</p>
+                <ol className="mt-4 flex flex-col gap-2">
+                  {t.lessons.map((l, i) => (
+                    <li key={l.id} className="flex gap-3">
+                      <span className="font-display font-semibold text-lime tabular-nums">{i + 1}</span>
+                      <span>
+                        {l.title} <span className="text-muted">· правило: „{fill(l.rule)}“</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
           </div>
         </section>
 

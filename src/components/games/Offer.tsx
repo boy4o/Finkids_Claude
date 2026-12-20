@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Game } from "@/content/schema";
+import { fill } from "@/lib/tokens";
 import { Rich } from "../Rich";
 import { FinSays } from "../ui";
 
@@ -21,7 +22,9 @@ export function Offer({ game, onDone }: { game: G; onDone: (firstTry: boolean) =
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="font-display text-2xl leading-tight font-semibold sm:text-3xl">{game.prompt}</h2>
+      <h2 className="font-display text-2xl leading-tight font-semibold sm:text-3xl">
+        <Rich text={game.prompt} />
+      </h2>
 
       <div className="grid gap-3 sm:grid-cols-2">
         {game.offers.map((o, i) => {
@@ -45,13 +48,13 @@ export function Offer({ game, onDone }: { game: G; onDone: (firstTry: boolean) =
               <span className="font-display text-xl font-semibold">{o.title}</span>
               <ul className="flex flex-col gap-1 text-[15px]">
                 {o.lines.map((l) => (
-                  <li key={l}>{l}</li>
+                  <li key={l}>{fill(l)}</li>
                 ))}
               </ul>
               {revealed && (
                 <span className={`anim-rise rounded-2xl p-3 text-sm leading-snug ${o.best ? "bg-lime/15" : "bg-coral/15"}`}>
                   <span className="font-semibold">{o.best ? "Защо е по-добре: " : "Скритата цена: "}</span>
-                  {o.hidden}
+                  {fill(o.hidden)}
                 </span>
               )}
             </button>

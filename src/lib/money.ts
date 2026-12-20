@@ -39,3 +39,28 @@ export function compound(principal: number, ratePct: number, periods: number) {
 export function simple(principal: number, ratePct: number, periods: number) {
   return round2(principal * (1 + (ratePct / 100) * periods));
 }
+
+/** Месечна вноска по кредит с равни вноски (анюитет). */
+export function payment(principal: number, annualRatePct: number, months: number) {
+  const r = annualRatePct / 100 / 12;
+  if (r === 0) return round2(principal / months);
+  return round2((principal * r) / (1 - (1 + r) ** -months));
+}
+
+/** Общо върнато по кредита за целия срок. */
+export const loanTotal = (principal: number, annualRatePct: number, months: number) =>
+  round2(payment(principal, annualRatePct, months) * months);
+
+/** Колко месеца отнема изплащането на дълг при фиксирана месечна вноска. */
+export function monthsToRepay(debt: number, annualRatePct: number, monthly: number) {
+  const r = annualRatePct / 100 / 12;
+  if (monthly <= debt * r) return Infinity; // вноската не покрива дори лихвата
+  return Math.ceil(-Math.log(1 - (r * debt) / monthly) / Math.log(1 + r));
+}
+
+/** Колко години, докато сумата се удвои (правилото на 72, приблизително). */
+export const rule72 = (ratePct: number) => Math.round((72 / ratePct) * 10) / 10;
+
+/** Колко струват днешните пари след n години при инфлация rate% (в днешни цени). */
+export const realValue = (amount: number, inflationPct: number, years: number) =>
+  round2(amount / (1 + inflationPct / 100) ** years);

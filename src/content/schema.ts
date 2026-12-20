@@ -16,6 +16,11 @@ export const expr = z.union([
   z.object({ ref: z.enum(["net", "gross", "contrib", "tax", "deduct"]), gross: z.union([z.number(), z.literal("mrz")]) }),
   z.object({ ref: z.literal("param"), key: z.enum(["minMonthlyWage", "minHourlyWage"]) }),
   z.object({ ref: z.literal("floor"), of: z.lazy((): z.ZodTypeAny => expr) }),
+  z.object({ ref: z.literal("mul"), a: z.number(), b: z.number() }),
+  z.object({ ref: z.literal("compound"), principal: z.number(), ratePct: z.number(), periods: z.number() }),
+  z.object({ ref: z.literal("loanTotal"), principal: z.number(), annualRatePct: z.number(), months: z.number() }),
+  z.object({ ref: z.literal("monthsToRepay"), debt: z.number(), annualRatePct: z.number(), monthly: z.number() }),
+  z.object({ ref: z.literal("rule72"), ratePct: z.number() }),
 ]);
 export type Expr = z.infer<typeof expr>;
 
@@ -29,6 +34,10 @@ const estimateGame = z.object({
   tolerance: z.number().positive(),
   /** Показва разбивка на фиш за тази брутна сума след отговора */
   breakdownGross: z.union([z.number(), z.literal("mrz")]).optional(),
+  /** Мерна единица на отговора: евро (по подразбиране), месеци или години */
+  unit: z.enum(["eur", "months", "years"]).optional(),
+  /** Подсказка след първия грешен опит; без нея се показва обща */
+  hint: text.optional(),
   explain: text,
 });
 

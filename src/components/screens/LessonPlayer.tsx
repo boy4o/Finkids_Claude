@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Card, Lesson, Topic } from "@/content/schema";
 import { completeLesson, lessonKey, useProgress } from "@/lib/progress";
 import { topicColor } from "../FinMark";
+import { fill } from "@/lib/tokens";
 import { Rich } from "../Rich";
 import { Button, Coins, FinSays } from "../ui";
 import { Allocate } from "../games/Allocate";
@@ -56,7 +57,7 @@ export function LessonPlayer({ topic, lesson, index, go }: { topic: Topic; lesso
           <h1 className="font-display text-4xl leading-tight font-semibold">{lesson.title}</h1>
           <div className="rounded-3xl bg-surface-2 p-6">
             <p className="text-sm text-muted">Ново правило в „Моите правила“</p>
-            <p className="mt-2 font-display text-xl leading-snug font-semibold">{lesson.rule}</p>
+            <p className="mt-2 font-display text-xl leading-snug font-semibold">{fill(lesson.rule)}</p>
           </div>
           <p className="text-lg">
             {earned > 0 ? (
@@ -193,7 +194,9 @@ function CardBody({
             ))}
           </div>
           <div className="rounded-3xl border border-line p-5">
-            <p className="font-semibold">{card.question.text}</p>
+            <p className="font-semibold">
+              <Rich text={card.question.text} />
+            </p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[true, false].map((v) => (
                 <button
@@ -231,7 +234,7 @@ function CardBody({
         <>
           <h1 className="font-display text-2xl font-semibold">Запомни</h1>
           <blockquote className="rounded-3xl border-2 border-lime/60 bg-lime/10 p-6 font-display text-2xl leading-snug font-semibold sm:p-8 sm:text-3xl">
-            {lesson.rule}
+            {fill(lesson.rule)}
           </blockquote>
           <p className="text-muted">Отива в „Моите правила“, когато завършиш урока.</p>
         </>

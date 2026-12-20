@@ -35,18 +35,23 @@ export function Estimate({ game, onDone }: { game: G; onDone: (firstTry: boolean
   };
 
   const finished = result === "right" || result === "reveal";
+  const fmt = (n: number) =>
+    game.unit === "months" ? `${n} мес.` : game.unit === "years" ? `${String(n).replace(".", ",")} г.` : eur(n, 0);
+  const exact = (n: number) => (game.unit && game.unit !== "eur" ? fmt(n) : eur(n));
   const gross = game.breakdownGross === "mrz" ? params.minMonthlyWage : game.breakdownGross;
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="font-display text-2xl leading-tight font-semibold sm:text-3xl">{game.prompt}</h2>
+      <h2 className="font-display text-2xl leading-tight font-semibold sm:text-3xl">
+        <Rich text={game.prompt} />
+      </h2>
 
       <div className="rounded-3xl bg-surface-2 p-5">
         <label htmlFor={id} className="block text-sm text-muted">
           Твоята оценка
         </label>
         <output htmlFor={id} className="mt-1 block font-display text-5xl font-semibold tabular-nums text-ink">
-          {eur(value, 0)}
+          {fmt(value)}
         </output>
         <input
           id={id}
@@ -63,21 +68,21 @@ export function Estimate({ game, onDone }: { game: G; onDone: (firstTry: boolean
           className="mt-5 h-10 w-full cursor-pointer"
         />
         <div className="flex justify-between text-sm text-muted tabular-nums">
-          <span>{eur(game.min, 0)}</span>
-          <span>{eur(game.max, 0)}</span>
+          <span>{fmt(game.min)}</span>
+          <span>{fmt(game.max)}</span>
         </div>
       </div>
 
       {result === "hint" && (
         <FinSays tone="text-coral">
-          Не съвсем: {value > answer ? "твърде много" : "твърде малко"}. Помисли колко процента се удържат и опитай пак.
+          Не съвсем: {value > answer ? "твърде много" : "твърде малко"}. {game.hint ? <Rich text={game.hint} /> : "Помисли пак и опитай отново."}
         </FinSays>
       )}
 
       {finished && (
         <div className="anim-rise flex flex-col gap-4">
           <FinSays tone={result === "right" ? "text-lime" : "text-coral"}>
-            {result === "right" ? "Точно така. " : `Истинската сума е ${eur(answer)}. `}
+            {result === "right" ? "Точно така. " : `Верният отговор е ${exact(answer)}. `}
             <Rich text={game.explain} />
           </FinSays>
           {gross !== undefined && <Breakdown gross={gross} />}

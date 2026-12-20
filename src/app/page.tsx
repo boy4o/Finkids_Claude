@@ -36,7 +36,7 @@ function Landing() {
         </nav>
       </header>
 
-      <main className="flex flex-col">
+      <main className="flex flex-col overflow-x-clip">
         {/* Първи екран: заглавие + работещ урок като картина */}
         <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-6 pb-16 md:grid-cols-[1.1fr_1fr] md:pt-12">
           <div className="flex flex-col gap-6">
@@ -96,10 +96,10 @@ function Landing() {
         <section className="border-t border-line bg-surface/40">
           <div className="mx-auto w-full max-w-6xl px-5 py-16">
             <h2 className="font-display text-3xl leading-tight font-semibold sm:text-4xl">Шест теми за живота след училище</h2>
-            <p className="mt-3 max-w-2xl text-lg text-muted">Всяка тема е 5 урока по 3–5 минути. Първата е готова, останалите идват една по една.</p>
+            <p className="mt-3 max-w-2xl text-lg text-muted">Всяка тема е 5 урока по 3–5 минути. Всички са отворени: започни от първата или от тази, която ти трябва сега.</p>
             <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {path.map((s, i) => (
-                <li key={s.title} className={`rounded-3xl p-6 ${s.topic ? "border-2 border-lime/70 bg-surface" : "border border-line"}`}>
+                <li key={s.title} className={`rounded-3xl p-6 ${s.topic ? "border border-line bg-surface" : "border border-line"}`}>
                   <p className="font-display text-sm font-semibold text-muted">Тема {i + 1}</p>
                   <p className="mt-1 font-display text-xl font-semibold">{s.title}</p>
                   {s.topic ? (
