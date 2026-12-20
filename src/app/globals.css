@@ -1,26 +1,75 @@
 @import "tailwindcss";
+@import "@fontsource-variable/unbounded";
+@import "@fontsource-variable/inter";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Дизайн токени на FinKids. Компонентите използват само тези цветове и шрифтове.
+  Нов цвят = отделна задача за одобрение (виж CLAUDE.md).
+*/
+@theme {
+  --color-bg: #0b0f17;
+  --color-surface: #131a26;
+  --color-surface-2: #1b2433;
+  --color-line: #273246;
+  --color-ink: #eef2f7;
+  --color-muted: #9aa6b8;
+
+  --color-lime: #c6f432;
+  --color-violet: #9d8cff;
+  --color-coral: #ff7a66;
+  --color-sky: #5cc8ff;
+  --color-amber: #ffc857;
+  --color-pink: #ff8fc7;
+
+  --font-display: "Unbounded Variable", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --radius-card: 1.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
 }
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-bg);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-lime);
+}
+
+@keyframes pop {
+  0% { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes rise {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.anim-pop { animation: pop 220ms ease-out both; }
+.anim-rise { animation: rise 240ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Нищо не разширява 360 px екран */
+* { min-width: 0; }
+h1, h2, h3 { overflow-wrap: break-word; }

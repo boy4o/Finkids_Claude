@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FinKids
 
-## Getting Started
+Финансова грамотност за тийнейджъри (14–18 г.) на български: кратки уроци, мини-игри и Банката на Фин, в която спестените ФинКойни растат със сложна лихва.
 
-First, run the development server:
+- Продуктова спецификация: [`docs/SPEC.md`](docs/SPEC.md)
+- Правила за AI агента, който пише кода: [`CLAUDE.md`](CLAUDE.md)
+
+## Стартиране
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm test        # смятания и проверка на съдържанието
+npm run build   # статичен сайт в out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Как се добавя урок
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Копирай урок от `src/content/topics/parva-rabota.json` като образец.
+2. Спазвай реда на картите: ситуация, идея, числото, действие (мини-игра), обрат, правило, в живота.
+3. Числата пиши като токени (`{net:1000}`, `{mrz}`), а новите параметри добавяй в `src/content/params.ts`.
+4. Пусни `npm test`: тестовете хващат грешна схема, непознати токени и термини без речник.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Статус
 
-## Learn More
+Фаза 0: тема „Първа работа и заплата“ (5 урока, 4 вида мини-игри), Банката на Фин, „Моите правила“, речник, страница за родители. Данните са актуални за 2026 г.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Образователно съдържание, не финансов съвет.
