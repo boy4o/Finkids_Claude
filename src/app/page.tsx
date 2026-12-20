@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { FinMark } from "@/components/FinMark";
 import { path, topics } from "@/content";
@@ -27,9 +26,9 @@ function Landing() {
           FinKids
         </a>
         <nav className="ml-auto flex items-center gap-1 sm:gap-3" aria-label="Основна навигация">
-          <Link href="/za-roditeli/" className="min-h-11 content-center px-3 text-muted hover:text-ink">
+          <a href="/za-roditeli/" className="min-h-11 content-center px-3 text-muted hover:text-ink">
             За родители
-          </Link>
+          </a>
           <a href="#pateka" className="min-h-11 content-center rounded-full bg-lime px-5 font-semibold text-bg hover:brightness-110">
             Влез
           </a>
@@ -159,9 +158,9 @@ function Landing() {
               Вижте какво точно учи тийнейджърът и как да продължите разговора вкъщи, без лекции.
             </p>
           </div>
-          <Link href="/za-roditeli/" className="inline-flex min-h-12 w-fit items-center rounded-full border border-line px-7 font-semibold hover:border-muted">
+          <a href="/za-roditeli/" className="inline-flex min-h-12 w-fit items-center rounded-full border border-line px-7 font-semibold hover:border-muted">
             За родители
-          </Link>
+          </a>
         </section>
       </main>
 

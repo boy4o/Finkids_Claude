@@ -1,5 +1,6 @@
+// Обикновени връзки между страниците: статичният сайт работи на всеки хостинг и в превюто.
+/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { FinMark } from "@/components/FinMark";
 import { path, topics } from "@/content";
 import { eur, payslip } from "@/lib/money";
@@ -37,13 +38,13 @@ export default function Parents() {
   return (
     <>
       <header className="mx-auto flex w-full max-w-5xl items-center gap-4 px-5 py-5">
-        <Link href="/" className="flex items-center gap-2.5 font-display text-lg font-semibold">
+        <a href="/" className="flex items-center gap-2.5 font-display text-lg font-semibold">
           <FinMark size={36} className="text-lime" />
           FinKids
-        </Link>
-        <Link href="/#pateka" className="ml-auto min-h-11 content-center rounded-full bg-lime px-5 font-semibold text-bg hover:brightness-110">
+        </a>
+        <a href="/#pateka" className="ml-auto min-h-11 content-center rounded-full bg-lime px-5 font-semibold text-bg hover:brightness-110">
           Пробвайте урок
-        </Link>
+        </a>
       </header>
 
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-5 pt-6 pb-20">
