@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { FinMark } from "@/components/FinMark";
 import { path, topics } from "@/content";
 import { eur, payslip } from "@/lib/money";
+import { withBase } from "@/lib/base";
 
 export const metadata: Metadata = {
   title: "За родители | FinKids",
@@ -38,11 +39,11 @@ export default function Parents() {
   return (
     <>
       <header className="mx-auto flex w-full max-w-5xl items-center gap-4 px-5 py-5">
-        <a href="/" className="flex items-center gap-2.5 font-display text-lg font-semibold">
+        <a href={withBase("/")} className="flex items-center gap-2.5 font-display text-lg font-semibold">
           <FinMark size={36} className="text-lime" />
           FinKids
         </a>
-        <a href="/#pateka" className="ml-auto min-h-11 content-center rounded-full bg-lime px-5 font-semibold text-bg hover:brightness-110">
+        <a href={withBase("/#pateka")} className="ml-auto min-h-11 content-center rounded-full bg-lime px-5 font-semibold text-bg hover:brightness-110">
           Пробвайте урок
         </a>
       </header>

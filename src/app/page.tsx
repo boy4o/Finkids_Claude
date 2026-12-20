@@ -3,6 +3,7 @@ import { FinMark } from "@/components/FinMark";
 import { path, topics } from "@/content";
 import { employeeContributionRate } from "@/content/params";
 import { compound, eur, payslip } from "@/lib/money";
+import { withBase } from "@/lib/base";
 
 const FIRST_LESSON = `#urok-${topics[0].id}--${topics[0].lessons[0].id}`;
 
@@ -26,7 +27,7 @@ function Landing() {
           FinKids
         </a>
         <nav className="ml-auto flex items-center gap-1 sm:gap-3" aria-label="Основна навигация">
-          <a href="/za-roditeli/" className="min-h-11 content-center px-3 text-muted hover:text-ink">
+          <a href={withBase("/za-roditeli/")} className="min-h-11 content-center px-3 text-muted hover:text-ink">
             За родители
           </a>
           <a href="#pateka" className="min-h-11 content-center rounded-full bg-lime px-5 font-semibold text-bg hover:brightness-110">
@@ -158,7 +159,7 @@ function Landing() {
               Вижте какво точно учи тийнейджърът и как да продължите разговора вкъщи, без лекции.
             </p>
           </div>
-          <a href="/za-roditeli/" className="inline-flex min-h-12 w-fit items-center rounded-full border border-line px-7 font-semibold hover:border-muted">
+          <a href={withBase("/za-roditeli/")} className="inline-flex min-h-12 w-fit items-center rounded-full border border-line px-7 font-semibold hover:border-muted">
             За родители
           </a>
         </section>

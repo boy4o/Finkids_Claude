@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { withBase } from "@/lib/base";
 
 export const metadata: Metadata = {
   title: "FinKids – парите, обяснени истински",
   description:
     "Кратки уроци и мини-игри за пари на български, за 14–18 години: заплата, бюджет, банка, кредит и измами. Без регистрация и без реклами към непълнолетни.",
-  manifest: "/manifest.webmanifest",
+  manifest: withBase("/manifest.webmanifest"),
   applicationName: "FinKids",
   other: {
     "claude:search":
